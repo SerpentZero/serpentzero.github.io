@@ -2180,7 +2180,8 @@ const World = (() => {
       gl.uniform3fv(this.uniform(p,'accent'),skin);
       const pulse=menu?.16:Math.max(this.thrust,this.glint);
       this.glint=Math.max(0,this.glint-dt*.72);
-      const ending=g?.result==='lost'?-outro:outro;
+      // Only a finished run can tint the armour. The menu shares this shader.
+      const ending=g?.result==='won'?outro:g?.result==='lost'?-outro:0;
       for(const [key,value] of Object.entries({t,menu:+menu,stage:menu?0:g.stage,pulse,ending})){
         gl.uniform1f(this.uniform(p,key),value);
       }
@@ -2588,7 +2589,8 @@ const drawRadar = (() => {
   }
   function home(){
     if(game&&!game.result)saveRecord();
-    hidePanel();game=null;changeState('menu');updateMenu();
+    hidePanel();game=null;outroTime=0;
+    changeState('menu');updateMenu();
     $('play').focus({preventScroll:true});
   }
   function start(){
